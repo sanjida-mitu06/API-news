@@ -3,12 +3,16 @@ package com.example.myfirstapplication.data
 import android.annotation.SuppressLint
 import android.os.Bundle
 import androidx.navigation.NavType
+import androidx.room.Entity
+import androidx.room.PrimaryKey
 import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.Serializer
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonIgnoreUnknownKeys
+
+
 
 val jsonResponse = """
     {
@@ -258,17 +262,36 @@ fun main() {
     print("articleResponse $articleResponse")
 }
 
-@OptIn(ExperimentalSerializationApi::class)
-@SuppressLint("UnsafeOptInUsageError")
+/*@OptIn(ExperimentalSerializationApi::class)
+@SuppressLint("UnsafeOptInUsageError")*/
 @Serializable
 @JsonIgnoreUnknownKeys
 data class ArticleResponse(
     val articles: List<Article>
 )
-@SuppressLint("UnsafeOptInUsageError")
+
+@OptIn(ExperimentalSerializationApi::class)
 @Serializable
+@Entity(tableName = "articles")
 @JsonIgnoreUnknownKeys
 data class Article(
+    @PrimaryKey(autoGenerate = true)
+    val id: Int = 0,
+    val author: String?,
+    val title: String?,
+    val description: String?,
+    val url: String?,
+    val urlToImage: String?,
+    val publishedAt: String?,
+    val content: String?
+)
+
+
+@OptIn(ExperimentalSerializationApi::class)
+@SuppressLint("UnsafeOptInUsageError")
+@Serializable
+//@JsonIgnoreUnknownKeys
+data class Articles(
     val source: Source?,
     val author: String?,
     val title: String?,
@@ -284,7 +307,6 @@ data class Source(
     val id: String?,
     val name: String
 )
-
 
 /*
 @Serializable

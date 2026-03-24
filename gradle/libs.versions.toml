@@ -4,26 +4,39 @@ coilCompose = "3.3.0"
 coreKtx = "1.10.1"
 junit = "4.13.2"
 junitVersion = "1.1.5"
-kotlinSerializeV = "2.1.21"
+kotlinSerializeV = "2.2.10" # "2.1.21"
 espressoCore = "3.5.1"
 kotlinxSerializationJson = "1.9.0"
 ktorClientAndroid = "3.4.0"
 ktorClientContentNegotiation = "3.4.0"
-ktorfitLib = "2.5.2"
+ktorfitLib = "2.7.2"
 ksp = "2.1.21-2.0.1"
 ktorSerializationKotlinxJson = "3.4.0"
 lifecycleRuntimeKtx = "2.6.1"
 activityCompose = "1.8.0"
-kotlin = "2.1.21"
+kotlin = "2.2.10" # "2.1.21"
 composeBom = "2024.09.00"
 lifecycleViewmodelKtx = "2.10.0"
 navigationCompose = "2.9.6"
+pagingCompose = "3.4.0"
+pagingRuntime = "3.4.0"
+roomKtx = "2.7.2"
+roomKtxVersion = "2.6.0"
+roomRuntime = "2.8.4"
+roomRuntimeVersion = "2.6.0"
+pagingCommonJvm = "3.3.6"
 
 [libraries]
 androidx-compose-material-icons-extended = { module = "androidx.compose.material:material-icons-extended" }
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
 androidx-lifecycle-viewmodel-ktx = { module = "androidx.lifecycle:lifecycle-viewmodel-ktx", version.ref = "lifecycleViewmodelKtx" }
 androidx-navigation-compose = { module = "androidx.navigation:navigation-compose", version.ref = "navigationCompose" }
+androidx-paging-compose = { module = "androidx.paging:paging-compose", version.ref = "pagingCompose" }
+androidx-paging-runtime = { module = "androidx.paging:paging-runtime", version.ref = "pagingRuntime" }
+androidx-room-compiler = { module = "androidx.room:room-compiler", version.ref = "roomKtx" }
+androidx-room-ktx = { module = "androidx.room:room-ktx", version.ref = "roomKtx" }
+androidx-room-paging = { module = "androidx.room:room-paging", version.ref = "roomKtx" }
+androidx-room-runtime = { module = "androidx.room:room-runtime", version.ref = "roomRuntime" }
 coil-compose = { module = "io.coil-kt.coil3:coil-compose", version.ref = "coilCompose" }
 coil-network-okhttp = { module = "io.coil-kt.coil3:coil-network-okhttp", version.ref = "coilCompose" }
 junit = { group = "junit", name = "junit", version.ref = "junit" }
@@ -45,7 +58,8 @@ ktor-client-content-negotiation = { module = "io.ktor:ktor-client-content-negoti
 ktor-serialization-kotlinx-json = { module = "io.ktor:ktor-serialization-kotlinx-json", version.ref = "ktorSerializationKotlinxJson" }
 #ktorfit-ksp = { module = "de.jensklingenberg.ktorfit:ktorfit-ksp", version.ref = "ktorfitKsp" }
 ktorfit-lib = { module = "de.jensklingenberg.ktorfit:ktorfit-lib", version.ref = "ktorfitLib" }
-
+ktor-client-logger = { module = "io.ktor:ktor-client-logging", version.ref = "ktorClientAndroid" }
+androidx-paging-common-jvm = { group = "androidx.paging", name = "paging-common-jvm", version.ref = "pagingCommonJvm" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

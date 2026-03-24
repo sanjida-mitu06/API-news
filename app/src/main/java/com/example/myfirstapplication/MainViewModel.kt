@@ -1,27 +1,25 @@
 package com.example.myfirstapplication
 
-import android.view.View
+import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.myfirstapplication.data.KtorFitInstance
-import kotlinx.coroutines.Dispatchers.IO
+import androidx.paging.PagingData
+import androidx.paging.cachedIn
+import com.example.myfirstapplication.data.Article
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 
-class MainViewModel: ViewModel() {
-    init {
-        //fetchNews()
-    }
 
-    fun fetchNews() {
-        viewModelScope.launch(IO) {
-            try {
-                val response = KtorFitInstance.api.getTopNews("us", "business")
-                println("response $response")
-
-            } catch (e: Exception) {
-                e.printStackTrace()
-            }
-        }
-    }
-
+class MainViewModel(private val repository: NewsRepository) : ViewModel() {
+    val articles: Flow<PagingData<Article>> = repository.getNews().cachedIn(viewModelScope)
 }
+
+
+
+
+
+
